@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+internsafe.sqlite3
+internsafe.sqlite3-shm
+internsafe.sqlite3-wal

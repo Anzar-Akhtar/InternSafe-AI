@@ -517,6 +517,15 @@ img {
   font-size: 12px;
   line-height: 1.8;
 }
+.result-signals {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: #c3ced6;
+  font-size: 12px;
+  line-height: 1.6;
+}
 .notice {
   padding: 12px 13px;
   border-left: 2px solid var(--lime);
