@@ -143,6 +143,24 @@ class BackendTests(unittest.TestCase):
         status, _ = self.request("GET", "/server.py")
         self.assertEqual(status, 404)
 
+    def test_frontend_assets_are_served_with_font_policy(self):
+        connection = http.client.HTTPConnection(self.host, self.port)
+        connection.request("GET", "/")
+        response = connection.getresponse()
+        html = response.read().decode("utf-8")
+        self.assertEqual(response.status, 200)
+        self.assertIn('src="script.js"', html)
+
+        connection.request("GET", "/style.css")
+        response = connection.getresponse()
+        css = response.read().decode("utf-8")
+        policy_header = response.getheader("Content-Security-Policy")
+        self.assertEqual(response.status, 200)
+        self.assertIn("fonts.googleapis.com", css)
+        self.assertIn("https://fonts.googleapis.com", policy_header)
+        self.assertIn("https://fonts.gstatic.com", policy_header)
+        connection.close()
+
 
 if __name__ == "__main__":
     unittest.main()
