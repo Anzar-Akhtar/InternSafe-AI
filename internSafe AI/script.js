@@ -128,6 +128,17 @@ document.addEventListener("click", (event) => {
   });
 });
 
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (!input) return;
+    const showPassword = input.type === "password";
+    input.type = showPassword ? "text" : "password";
+    button.setAttribute("aria-pressed", String(showPassword));
+    button.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  });
+});
+
 document.querySelectorAll(".auth-form").forEach((form) => {
   const passwordInput = form.querySelector("#password");
   const confirmInput = form.querySelector("#confirmPassword");
