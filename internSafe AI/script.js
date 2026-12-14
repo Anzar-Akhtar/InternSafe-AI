@@ -191,6 +191,7 @@ async function renderDashboard() {
 
   const { checks } = await requestApi("/api/checks");
   document.getElementById("dashboardName").textContent = activeAccount.name;
+  startTypingAnimation(document.getElementById("dashboardName"));
   document.getElementById("dashboardEmail").textContent = activeAccount.email;
   document.getElementById("historyCount").textContent = checks.length;
   list.replaceChildren();
@@ -347,9 +348,23 @@ document.querySelectorAll(".demo-form").forEach((form) => {
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
-const typingText = document.querySelector("[data-typing-text]");
-if (typingText && !reducedMotion) {
+function startTypingAnimation(typingText) {
+  if (typingText.dataset.typingInitialized || !typingText.textContent.trim()) {
+    return;
+  }
+
   const text = typingText.textContent.trim();
+  const heading = typingText.closest("h1");
+  if (heading) {
+    heading.setAttribute(
+      "aria-label",
+      heading.innerText.replace(/\s+/g, " ").trim(),
+    );
+    typingText.setAttribute("aria-hidden", "true");
+  }
+  typingText.dataset.typingInitialized = "true";
+  if (reducedMotion) return;
+
   let index = 0;
   typingText.textContent = "";
   typingText.classList.add("typing-active");
@@ -365,6 +380,7 @@ if (typingText && !reducedMotion) {
 
   window.setTimeout(typeNextCharacter, 250);
 }
+document.querySelectorAll("[data-typing-text]").forEach(startTypingAnimation);
 if (!reducedMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
     "main > section, .card, .step, .faq article, .checker-layout > *, .contact-grid > *, footer",
