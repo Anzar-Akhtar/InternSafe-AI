@@ -347,6 +347,24 @@ document.querySelectorAll(".demo-form").forEach((form) => {
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
+const typingText = document.querySelector("[data-typing-text]");
+if (typingText && !reducedMotion) {
+  const text = typingText.textContent.trim();
+  let index = 0;
+  typingText.textContent = "";
+  typingText.classList.add("typing-active");
+
+  const typeNextCharacter = () => {
+    typingText.textContent = text.slice(0, ++index);
+    if (index < text.length) {
+      window.setTimeout(typeNextCharacter, 75);
+    } else {
+      window.setTimeout(() => typingText.classList.remove("typing-active"), 600);
+    }
+  };
+
+  window.setTimeout(typeNextCharacter, 250);
+}
 if (!reducedMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
     "main > section, .card, .step, .faq article, .checker-layout > *, .contact-grid > *, footer",

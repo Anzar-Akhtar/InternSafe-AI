@@ -1030,6 +1030,20 @@ footer {
 .page-hero h1 span:hover {
   text-shadow: 0 0 24px #c0ff3e35;
 }
+.hero h1 [data-typing-text].typing-active::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  right: -7px;
+  height: 84%;
+  border-right: 2px solid var(--lime);
+  animation: typing-caret 0.8s steps(2, start) infinite;
+}
+@keyframes typing-caret {
+  to {
+    visibility: hidden;
+  }
+}
 @keyframes header-enter {
   from {
     opacity: 0.75;
