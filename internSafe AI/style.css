@@ -1030,7 +1030,10 @@ footer {
 .page-hero h1 span:hover {
   text-shadow: 0 0 24px #c0ff3e35;
 }
-.hero h1 [data-typing-text].typing-active::before {
+h1 [data-typing-text].typing-active {
+  position: relative;
+}
+h1 [data-typing-text].typing-active::before {
   content: "";
   position: absolute;
   top: 8%;
